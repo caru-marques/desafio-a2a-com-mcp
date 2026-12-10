@@ -1,0 +1,59 @@
+agente/agente/a2a.py
+  s_7b2f88a1b8115f::t_52208007fb101f 1-4
+servidor-mcp/servidor/dados.py
+  s_7b2f88a1b8115f::t_58f877c19e3de6 1-6
+PLANO.md
+  s_7b2f88a1b8115f::t_fb5a3a16d70471 37-40
+  s_7b2f88a1b8115f::t_5efb349ea0b9dd 1-36,41-45,52-240
+  s_7b2f88a1b8115f::t_71eb1c410b35ef 46-51
+agente/agente/main.py
+  s_7b2f88a1b8115f::t_2a697ca8adaf98 1-13
+servidor-mcp/.python-version
+  s_7b2f88a1b8115f::t_7461f7834619e5 1
+agente/agente/card.py
+  s_7b2f88a1b8115f::t_18361f39b7cefe 1-4
+.python-version
+  s_7b2f88a1b8115f::t_531252cdda183c 1
+servidor-mcp/servidor/__init__.py
+  s_7b2f88a1b8115f::t_8e322750033f6f 1
+servidor-mcp/servidor/main.py
+  s_7b2f88a1b8115f::t_5bbf6b9c332ee1 1-14
+agente/.python-version
+  s_7b2f88a1b8115f::t_59e64d8f2f4dd8 1
+agente/pyproject.toml
+  s_7b2f88a1b8115f::t_19c71e28907ad3 1-4,6-20
+  s_7b2f88a1b8115f::t_acb2effe401205 5
+agente/agente/task_store.py
+  s_7b2f88a1b8115f::t_916dffecc85125 1-5
+servidor-mcp/pyproject.toml
+  s_7b2f88a1b8115f::t_60143a72f8bb34 5
+  s_7b2f88a1b8115f::t_28311f55c5a364 1-4,6-18
+servidor-mcp/servidor/request_state.py
+  s_7b2f88a1b8115f::t_fe88f005f270c2 1-23
+agente/agente/__init__.py
+  s_7b2f88a1b8115f::t_36378184bf931e 1
+servidor-mcp/servidor/regras.py
+  s_7b2f88a1b8115f::t_927cdd621b1874 1-6
+agente/agente/mcp_client.py
+  s_7b2f88a1b8115f::t_ceec09de5e79e3 1-5
+agente/uv.lock
+  s_7b2f88a1b8115f::t_d073ee98dd700d 1-794
+servidor-mcp/uv.lock
+  s_7b2f88a1b8115f::t_59a272c12bbf16 1-788
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "878e84b9652d6065a0e98035057d5cbb71a4f8b7",
+  "prompts": {},
+  "sessions": {
+    "s_7b2f88a1b8115f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bb39053d-cc30-42d3-a56c-5dad6710fb5a",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.86>"
+    }
+  }
+}
