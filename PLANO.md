@@ -107,17 +107,17 @@ O coração do desafio é a **ponte**: o `input_required` do MCP (que devolve `r
 
 > Mensagens exatas são a fonte única de verdade (o validador faz `in` no texto do resultado; prefixo `Error executing tool ...:` é tolerado).
 
-- [ ] **3.1** Sala inexistente → `isError: true`, mensagem `Sala inexistente: <id informado>`.
-- [ ] **3.2** Início ou fim fora de 08:00–20:00 (São Paulo, `-03:00`) → `Fora da janela de uso: a politica permite reservas entre 08:00 e 20:00`.
-- [ ] **3.3** Duração > 2h → `Duracao acima do limite: a politica permite no maximo 2 horas`.
-- [ ] **3.4** `fim <= inicio` → `Intervalo invalido: fim deve ser posterior a inicio`.
-- [ ] **3.5** Conflito sem alternativa possível → `Sem alternativas disponiveis no intervalo` (isError, sem elicitation).
-- [ ] **3.6** Tool inexistente é recusada (aceito `-32602` ou `isError: true`).
+- [x] **3.1** Sala inexistente → `isError: true`, mensagem `Sala inexistente: <id informado>`.
+- [x] **3.2** Início ou fim fora de 08:00–20:00 (São Paulo, `-03:00`) → `Fora da janela de uso: a politica permite reservas entre 08:00 e 20:00`.
+- [x] **3.3** Duração > 2h → `Duracao acima do limite: a politica permite no maximo 2 horas`.
+- [x] **3.4** `fim <= inicio` → `Intervalo invalido: fim deve ser posterior a inicio`.
+- [x] **3.5** Conflito sem alternativa possível → `Sem alternativas disponiveis no intervalo` (isError, sem elicitation).
+- [x] **3.6** Tool inexistente é recusada (aceito `-32602` ou `isError: true`).
 
 ### Regra de alternativas (já fechada, não interpretar)
 
-- [ ] **3.7** Salas livres no intervalo com `capacidade >= capacidade da sala pedida`; no máximo 3; ordenadas por capacidade crescente; empate por `id` alfabético.
-- [ ] **3.8** Reservar no passado é permitido (nenhuma regra depende da data de hoje).
+- [x] **3.7** Salas livres no intervalo com `capacidade >= capacidade da sala pedida`; no máximo 3; ordenadas por capacidade crescente; empate por `id` alfabético.
+- [x] **3.8** Reservar no passado é permitido (nenhuma regra depende da data de hoje).
 
 ---
 
