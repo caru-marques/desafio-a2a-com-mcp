@@ -9,6 +9,14 @@ intervalo valido) com mensagens de erro exatas, mais o calculo das alternativas
 e o caso "conflito sem alternativa". Violacao de regra vira ToolError, que o SDK
 entrega como `isError: true` com a mensagem no `content`.
 
+Fase 4 (MRTR): o conflito com alternativas deixa de reservar por cima e passa a
+responder `input_required` usando o mecanismo de elicitation do SDK. Um
+resolver (`_escolher_sala`) devolve `Elicit(...)` quando ha conflito com
+alternativas; o framework transforma isso em `InputRequiredResult` (com
+`inputRequests` + `requestState`), checa a capability de elicitation do cliente
+(-32021 + HTTP 400 quando ausente, 4.9) e sela/verifica o `requestState` via
+`RequestStateBoundary` (policy em `request_state.seguranca_request_state()`).
+
 Notas de protocolo (cobertas pelo SDK, conferidas no validador):
   - sem `io.modelcontextprotocol/protocolVersion` ou sem
     `io.modelcontextprotocol/clientCapabilities` no `_meta` -> -32602 + HTTP 400
@@ -21,12 +29,20 @@ from __future__ import annotations
 
 import sys
 from collections.abc import Awaitable, Callable
-from typing import Any
+from typing import Annotated, Any, Literal
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import (
+    MCPServer,
+    CancelledElicitation,
+    DeclinedElicitation,
+    Elicit,
+    ElicitationResult,
+    Resolve,
+)
 from mcp.server.mcpserver.exceptions import ToolError
+from pydantic import BaseModel, Field, create_model
 
-from . import dados, regras
+from . import dados, regras, request_state
 
 HOST = "127.0.0.1"
 PORTA = 7301
@@ -52,6 +68,7 @@ server = MCPServer(
     name=NOME_SERVIDOR,
     version=VERSAO,
     middleware=[_log_requests],
+    request_state_security=request_state.seguranca_request_state(),
 )
 
 
@@ -61,6 +78,39 @@ def _validar(sala: str, inicio: str, fim: str, salas: list[dados.SalaOut]) -> No
         regras.validar_reserva(sala, inicio, fim, salas)
     except regras.RegraError as exc:
         raise ToolError(str(exc)) from exc
+
+
+def _modelo_escolha(alternativas: list[str]) -> type[BaseModel]:
+    """Modelo Pydantic da elicitation: propriedade `sala` restrita as alternativas.
+
+    A ordem vem da regra 3.7 (ja ordenada em `regras.alternativas`). Com 2+
+    alternativas o JSON Schema sai como `enum`; com 1, como `const` (4.2, ambos
+    aceitos pelo validador).
+    """
+    return create_model(
+        "EscolhaDeSala",
+        sala=(Literal[tuple(alternativas)], Field(description="Sala alternativa escolhida")),
+    )
+
+
+def _escolher_sala(sala: str, inicio: str, fim: str):
+    """Resolver do MRTR: decide se a reserva precisa de elicitation (conflito).
+
+    - sem conflito -> None (a tool reserva a sala pedida);
+    - conflito com alternativas -> Elicit (o framework responde `input_required`);
+    - conflito sem alternativa -> ToolError (isError, sem elicitation, 3.5/20).
+    """
+    salas = dados.carregar_salas()
+    reservas = dados.reservas()
+    if not regras.reservas_conflitantes(reservas, sala, inicio, fim):
+        return None
+    alternativas = regras.alternativas(sala, inicio, fim, salas, reservas)
+    if not alternativas:
+        raise ToolError(regras.MSG_SEM_ALTERNATIVA)
+    return Elicit(
+        message="A sala pedida esta ocupada nesse intervalo. Escolha uma alternativa.",
+        schema=_modelo_escolha(alternativas),
+    )
 
 
 @server.tool(structured_output=True)
@@ -90,24 +140,30 @@ def consultar_disponibilidade(sala: str, inicio: str, fim: str) -> dados.Disponi
 
 
 @server.tool(structured_output=True)
-def reservar_sala(sala: str, inicio: str, fim: str, responsavel: str) -> dados.ReservaOut:
-    """Reserva uma sala. Conflito sem alternativa recusa; a ponte (input_required)
-    para conflito com alternativas entra na Fase 4."""
+def reservar_sala(
+    sala: str,
+    inicio: str,
+    fim: str,
+    responsavel: str,
+    escolha: Annotated[ElicitationResult[Any], Resolve(_escolher_sala)],
+) -> dados.ReservaOut:
+    """Reserva uma sala. Conflito com alternativas vira input_required (MRTR)."""
     salas = dados.carregar_salas()
-    reservas = dados.reservas()
     _validar(sala, inicio, fim, salas)
 
-    conflitos = regras.reservas_conflitantes(reservas, sala, inicio, fim)
-    if conflitos and not regras.alternativas(sala, inicio, fim, salas, reservas):
-        raise ToolError(regras.MSG_SEM_ALTERNATIVA)
+    # Recusa/cancelamento da elicitation: conclui sem reservar (4.8).
+    if isinstance(escolha, (DeclinedElicitation, CancelledElicitation)):
+        return dados.ReservaOut(reservado=False, motivo="recusado")
 
-    # Fase 4: conflito com alternativas deve responder `input_required` (MRTR),
-    # nao reservar por cima. Por ora, o caminho feliz cria a reserva.
-    reserva = dados.adicionar_reserva(sala, inicio, fim, responsavel)
+    # Aceite (ou caminho sem conflito): usa a sala escolhida ou a pedida.
+    escolhida = getattr(escolha, "data", None)
+    sala_final = getattr(escolhida, "sala", None) or sala
+
+    reserva = dados.adicionar_reserva(sala_final, inicio, fim, responsavel)
     return dados.ReservaOut(
         reserva=reserva["id"],
         reservado=True,
-        sala=sala,
+        sala=sala_final,
         inicio=inicio,
         fim=fim,
         responsavel=responsavel,

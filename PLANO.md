@@ -125,17 +125,17 @@ O coração do desafio é a **ponte**: o `input_required` do MCP (que devolve `r
 
 > Cobre verificações 13–20 do validador.
 
-- [ ] **4.1** Conflito → resposta `resultType: input_required` com `inputRequests` (mapa de **uma** entrada, chave gerada pelo servidor) cujo valor é `elicitation/create` em `mode: form`.
-- [ ] **4.2** `requestedSchema` plano, propriedade `sala` (string) restrita às alternativas: `enum` com 2+ alternativas, ou `const` com 1 (ambos aceitos). Preservar a ordem da regra 3.7.
-- [ ] **4.3** `requestState` opaco presente na resposta, **protegido por integridade** (HMAC ou AEAD) com **expiração entre 5 e 30 min**.
-- [ ] **4.4** `requestState` carrega **tudo** para reconstruir o pedido (args originais selados + expiração). Servidor não guarda nada em memória entre o `input_required` e o retry.
-- [ ] **4.5** No retry: ler `inputResponses` e `requestState` de dentro de `params`; reconstruir o pedido a partir do **próprio** `requestState`.
-- [ ] **4.6** `requestState` adulterado ou expirado → `-32602` (assinatura inválida ou expiração vencida detectadas).
-- [ ] **4.7** Args divergentes no retry não tomam efeito (rejeitar o estado **ou** usar os valores selados — os dois caminhos aceitos).
-- [ ] **4.8** `action: decline` ou `cancel` → `complete`, `isError` ausente/false, `structuredContent` com `reservado: false` + `motivo`.
-- [ ] **4.9** Cliente que **não** declarou elicitation em form mode (e o caminho exige elicitation) → `-32021` com `data.requiredCapabilities` e HTTP `400`. *(Dica do enunciado: usar o mecanismo de elicitation do SDK faz essa checagem de capability surgir de graça.)*
-- [ ] **4.10** **Investigar no SDK**: utilitário pronto de proteção de `requestState` (HMAC/AEAD). Se não existir no Python, implementar com `hmac` + `secrets.compare_digest` e expiração embutida no payload.
-- [ ] **4.11** Confirmar que um retry com `requestState` válido conclui **mesmo após reiniciar** o processo do servidor (segredo vem do env, não do código).
+- [x] **4.1** Conflito → resposta `resultType: input_required` com `inputRequests` (mapa de **uma** entrada, chave gerada pelo servidor) cujo valor é `elicitation/create` em `mode: form`.
+- [x] **4.2** `requestedSchema` plano, propriedade `sala` (string) restrita às alternativas: `enum` com 2+ alternativas, ou `const` com 1 (ambos aceitos). Preservar a ordem da regra 3.7.
+- [x] **4.3** `requestState` opaco presente na resposta, **protegido por integridade** (HMAC ou AEAD) com **expiração entre 5 e 30 min**.
+- [x] **4.4** `requestState` carrega **tudo** para reconstruir o pedido (args originais selados + expiração). Servidor não guarda nada em memória entre o `input_required` e o retry.
+- [x] **4.5** No retry: ler `inputResponses` e `requestState` de dentro de `params`; reconstruir o pedido a partir do **próprio** `requestState`.
+- [x] **4.6** `requestState` adulterado ou expirado → `-32602` (assinatura inválida ou expiração vencida detectadas).
+- [x] **4.7** Args divergentes no retry não tomam efeito (rejeitar o estado **ou** usar os valores selados — os dois caminhos aceitos).
+- [x] **4.8** `action: decline` ou `cancel` → `complete`, `isError` ausente/false, `structuredContent` com `reservado: false` + `motivo`.
+- [x] **4.9** Cliente que **não** declarou elicitation em form mode (e o caminho exige elicitation) → `-32021` com `data.requiredCapabilities` e HTTP `400`. *(Dica do enunciado: usar o mecanismo de elicitation do SDK faz essa checagem de capability surgir de graça.)*
+- [x] **4.10** **Investigar no SDK**: utilitário pronto de proteção de `requestState` (HMAC/AEAD). Se não existir no Python, implementar com `hmac` + `secrets.compare_digest` e expiração embutida no payload.
+- [x] **4.11** Confirmar que um retry com `requestState` válido conclui **mesmo após reiniciar** o processo do servidor (segredo vem do env, não do código).
 
 > ⚠️ Armadilha nº 1 do enunciado: MRTR **não é callback**. O servidor não chama o cliente; ele termina a resposta pedindo informação e o cliente volta com request novo. Procurar `input_required` no SDK, não uma pergunta síncrona.
 > ⚠️ Armadilha nº 2: o id JSON-RPC do retry precisa ser **diferente** do request inicial.
