@@ -1,0 +1,25 @@
+servidor-mcp/servidor/main.py
+  s_37ef8606829a4d::t_f1c93426eec7d6 3-4,6-12,15-97,100-105
+servidor-mcp/servidor/regras.py
+  s_37ef8606829a4d::t_96bbf7e428c1a8 3-5,7-10,12-31
+PLANO.md
+  s_37ef8606829a4d::t_71de4c977a689f 87-91,95-97,101-102
+servidor-mcp/servidor/dados.py
+  s_37ef8606829a4d::t_9cf5a3a62454dc 5-8,10-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a73c6b131530f85ac75c592d46f11e9b6e294e9c",
+  "prompts": {},
+  "sessions": {
+    "s_37ef8606829a4d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dcd976fd-e7a1-435d-871e-ee57dbf0e0b8",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <caru.marques@gmail.com>"
+    }
+  }
+}
