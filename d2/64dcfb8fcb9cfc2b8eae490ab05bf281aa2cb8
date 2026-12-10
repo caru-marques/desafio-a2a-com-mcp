@@ -1,0 +1,23 @@
+servidor-mcp/servidor/main.py
+  s_09f125f31b38d6::t_12eb4606ec6fff 12-19,32-41,43,45,71,83-115,143-150,154-156,158-162,166
+servidor-mcp/servidor/request_state.py
+  s_09f125f31b38d6::t_df197f6e964b30 4-5,7-21,26-27,29-30,42-50
+PLANO.md
+  s_09f125f31b38d6::t_a2124fdceb7f01 128-138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d264dcfb8fcb9cfc2b8eae490ab05bf281aa2cb8",
+  "prompts": {},
+  "sessions": {
+    "s_09f125f31b38d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea2b703b-7aad-443d-95fe-09e9dd0791f5",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <caru.marques@gmail.com>"
+    }
+  }
+}
