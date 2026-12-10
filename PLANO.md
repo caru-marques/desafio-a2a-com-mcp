@@ -84,22 +84,22 @@ O coração do desafio é a **ponte**: o `input_required` do MCP (que devolve `r
 
 > Cobre verificações 1–8 do validador (descoberta, `_meta`, schemas, erros de protocolo, resource).
 
-- [ ] **2.1** Subir servidor Streamable HTTP no endpoint `/mcp`, porta `7301`, declarando capabilities `tools` e `resources`.
-- [ ] **2.2** Rejeitar request sem `io.modelcontextprotocol/protocolVersion` **ou** sem `io.modelcontextprotocol/clientCapabilities` no `_meta` com `-32602` e HTTP `400` — sem inferir nada de request anterior (sem sessão).
-- [ ] **2.3** Registrar em **stderr** cada request: no mínimo método, id e valor de `traceparent` quando presente no `_meta` (usar stderr, nunca logging depreciado).
-- [ ] **2.4** Validar que headers espelhados do transporte batem com o corpo (`MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name` em `tools/call`/`resources/read`); mismatch → `-32020` (o transporte Streamable HTTP do SDK normalmente já faz isso — conferir).
-- [ ] **2.5** Registrar `serverInfo` no `_meta` das respostas (ex.: `central-de-salas` v`1.0.0`), como nos exemplos wire.
+- [x] **2.1** Subir servidor Streamable HTTP no endpoint `/mcp`, porta `7301`, declarando capabilities `tools` e `resources`.
+- [x] **2.2** Rejeitar request sem `io.modelcontextprotocol/protocolVersion` **ou** sem `io.modelcontextprotocol/clientCapabilities` no `_meta` com `-32602` e HTTP `400` — sem inferir nada de request anterior (sem sessão).
+- [x] **2.3** Registrar em **stderr** cada request: no mínimo método, id e valor de `traceparent` quando presente no `_meta` (usar stderr, nunca logging depreciado).
+- [x] **2.4** Validar que headers espelhados do transporte batem com o corpo (`MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name` em `tools/call`/`resources/read`); mismatch → `-32020` (o transporte Streamable HTTP do SDK normalmente já faz isso — conferir).
+- [x] **2.5** Registrar `serverInfo` no `_meta` das respostas (ex.: `central-de-salas` v`1.0.0`), como nos exemplos wire.
 
 ### Tools (3, todas com `inputSchema` JSON Schema válido)
 
-- [ ] **2.6** `listar_salas` — sem parâmetros; devolve `structuredContent` conforme `outputSchema` declarado (objeto com `salas: [SalaOut]`) **e** o mesmo JSON serializado num bloco de texto (`json.loads(texto) == structuredContent` — checagem 3).
-- [ ] **2.7** `consultar_disponibilidade` — `{sala, inicio, fim}`; devolve `{sala, livre, conflitos}`; aplica as **mesmas** validações da reserva.
-- [ ] **2.8** `reservar_sala` — `{sala, inicio, fim, responsavel}`; caminho feliz cria a reserva.
+- [x] **2.6** `listar_salas` — sem parâmetros; devolve `structuredContent` conforme `outputSchema` declarado (objeto com `salas: [SalaOut]`) **e** o mesmo JSON serializado num bloco de texto (`json.loads(texto) == structuredContent` — checagem 3).
+- [x] **2.7** `consultar_disponibilidade` — `{sala, inicio, fim}`; devolve `{sala, livre, conflitos}`; aplica as **mesmas** validações da reserva.
+- [x] **2.8** `reservar_sala` — `{sala, inicio, fim, responsavel}`; caminho feliz cria a reserva.
 
 ### Resource
 
-- [ ] **2.9** Resource `politica://uso` devolve o conteúdo de `dados/politica-de-uso.md` com `mimeType: text/markdown`.
-- [ ] **2.10** `resources/read` de URI inexistente → `-32602` (proibido devolver `contents` vazio).
+- [x] **2.9** Resource `politica://uso` devolve o conteúdo de `dados/politica-de-uso.md` com `mimeType: text/markdown`.
+- [x] **2.10** `resources/read` de URI inexistente → `-32602` (proibido devolver `contents` vazio).
 
 ---
 
