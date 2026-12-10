@@ -144,14 +144,14 @@ O coração do desafio é a **ponte**: o `input_required` do MCP (que devolve `r
 
 ## Fase 5 — Agente como host MCP (por dentro)
 
-- [ ] **5.1** Descoberta em runtime: chamar `tools/list` **antes** do primeiro `tools/call` (nunca lista fixa no código).
-- [ ] **5.2** Ler o resource `politica://uso` e extrair a versão da primeira linha (`versao: ...`).
-- [ ] **5.3** Todo request MCP do agente carrega `_meta` com `protocolVersion` + `clientCapabilities: {"elicitation": {"form": {}}}`.
-- [ ] **5.4** Todo request MCP do agente carrega os headers espelhados (`MCP-Protocol-Version`, `Mcp-Method`, e `Mcp-Name` em `tools/call`/`resources/read`).
-- [ ] **5.5** Propagação de trace: quando o cliente A2A mandar header `traceparent`, o agente propaga o **mesmo trace-id** no `traceparent` dentro do `_meta` de todos os requests MCP daquela Task (span-id pode ser novo, trace-id não).
-- [ ] **5.6** **Investigar no SDK**: como injetar `traceparent` (e `_meta` completo) por request no `ClientSession` do Python (pode exigir wrapper no transporte ou parâmetro de meta).
-- [ ] **5.7** Erro de execução da tool (`isError: true`) vira `TASK_STATE_FAILED` com a mensagem exata no histórico da Task.
-- [ ] **5.8** O agente **enxerga o `input_required` cru** (sem callback de elicitation que responderia sozinho e fecharia o ciclo sem pausar a Task).
+- [x] **5.1** Descoberta em runtime: chamar `tools/list` **antes** do primeiro `tools/call` (nunca lista fixa no código).
+- [x] **5.2** Ler o resource `politica://uso` e extrair a versão da primeira linha (`versao: ...`).
+- [x] **5.3** Todo request MCP do agente carrega `_meta` com `protocolVersion` + `clientCapabilities: {"elicitation": {"form": {}}}`.
+- [x] **5.4** Todo request MCP do agente carrega os headers espelhados (`MCP-Protocol-Version`, `Mcp-Method`, e `Mcp-Name` em `tools/call`/`resources/read`).
+- [x] **5.5** Propagação de trace: quando o cliente A2A mandar header `traceparent`, o agente propaga o **mesmo trace-id** no `traceparent` dentro do `_meta` de todos os requests MCP daquela Task (span-id pode ser novo, trace-id não).
+- [x] **5.6** **Investigar no SDK**: como injetar `traceparent` (e `_meta` completo) por request no `ClientSession` do Python (pode exigir wrapper no transporte ou parâmetro de meta).
+- [x] **5.7** Erro de execução da tool (`isError: true`) vira `TASK_STATE_FAILED` com a mensagem exata no histórico da Task.
+- [x] **5.8** O agente **enxerga o `input_required` cru** (sem callback de elicitation que responderia sozinho e fecharia o ciclo sem pausar a Task).
 
 ---
 
