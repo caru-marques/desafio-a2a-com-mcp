@@ -1,0 +1,21 @@
+agente/agente/mcp_client.py
+  s_dc58920b86b5c0::t_cd6f7004ff601b 3-38,40-296
+PLANO.md
+  s_dc58920b86b5c0::t_ac26203ce65450 147-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "90425567d0b472a4a474a69e3b80a8f80953e5d5",
+  "prompts": {},
+  "sessions": {
+    "s_dc58920b86b5c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4ca5e35-39d9-4e08-894a-bdbc92d46d66",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <caru.marques@gmail.com>"
+    }
+  }
+}
