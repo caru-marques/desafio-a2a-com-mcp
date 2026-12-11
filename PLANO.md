@@ -157,29 +157,29 @@ O coração do desafio é a **ponte**: o `input_required` do MCP (que devolve `r
 
 ## Fase 6 — Agente como servidor A2A (por fora)
 
-- [ ] **6.1** `GET /.well-known/agent-card.json` → 200 com card na forma **v1.0** (campos exatos em `exemplos/wire/07-a2a-agent-card.json`).
-- [ ] **6.2** Card declara identidade, `supportedInterfaces[]` com `url` do endpoint, `protocolBinding: JSONRPC`, `protocolVersion: 1.0`, `capabilities`, e skill de `id: reservar-sala`.
-- [ ] **6.3** Endpoint `/a2a` (JSON-RPC 2.0) aceita `SendMessage` e `GetTask`.
-- [ ] **6.4** `SendMessage` sem `taskId` abre Task nova com `id` e `contextId` próprios.
-- [ ] **6.5** Máquina de estados: `TASK_STATE_SUBMITTED` → `TASK_STATE_WORKING` → terminal. `GetTask` reflete o estado corrente a qualquer momento.
-- [ ] **6.6** Sucesso → artifact `name: reserva` com JSON contendo `reserva`, `sala`, `inicio`, `fim`, `responsavel` e `politica` (versão lida do resource).
-- [ ] **6.7** Estado terminal é definitivo: `SendMessage` referenciando Task `COMPLETED`/`CANCELED`/`FAILED` é recusado com erro JSON-RPC.
-- [ ] **6.8** Parsing do pedido fixo: `reservar sala=<id> inicio=<iso8601> fim=<iso8601> responsavel=<nome>` (não é linguagem natural).
+- [x] **6.1** `GET /.well-known/agent-card.json` → 200 com card na forma **v1.0** (campos exatos em `exemplos/wire/07-a2a-agent-card.json`).
+- [x] **6.2** Card declara identidade, `supportedInterfaces[]` com `url` do endpoint, `protocolBinding: JSONRPC`, `protocolVersion: 1.0`, `capabilities`, e skill de `id: reservar-sala`.
+- [x] **6.3** Endpoint `/a2a` (JSON-RPC 2.0) aceita `SendMessage` e `GetTask`.
+- [x] **6.4** `SendMessage` sem `taskId` abre Task nova com `id` e `contextId` próprios.
+- [x] **6.5** Máquina de estados: `TASK_STATE_SUBMITTED` → `TASK_STATE_WORKING` → terminal. `GetTask` reflete o estado corrente a qualquer momento.
+- [x] **6.6** Sucesso → artifact `name: reserva` com JSON contendo `reserva`, `sala`, `inicio`, `fim`, `responsavel` e `politica` (versão lida do resource).
+- [x] **6.7** Estado terminal é definitivo: `SendMessage` referenciando Task `COMPLETED`/`CANCELED`/`FAILED` é recusado com erro JSON-RPC.
+- [x] **6.8** Parsing do pedido fixo: `reservar sala=<id> inicio=<iso8601> fim=<iso8601> responsavel=<nome>` (não é linguagem natural).
 
 ---
 
 ## Fase 7 — A ponte (o que será avaliado)
 
-- [ ] **7.1** Ao receber `input_required`, agente põe a Task em `TASK_STATE_INPUT_REQUIRED` e devolve como texto da Task exatamente `alternativas: <ids separados por virgula e espaco>` (mesma ordem do `enum` da elicitation; sem prefixo/saudação — o avaliador compara byte a byte).
-- [ ] **7.2** Extrair os ids do `requestedSchema.properties.sala.enum` (ou `const`) da elicitation — **sem** recalcular alternativas no agente (o agente não conhece domínio).
-- [ ] **7.3** Guardar o `requestState` recebido **associado àquela Task**, nunca exposto no card, artifact ou mensagem A2A.
-- [ ] **7.4** Guardar também o `inputRequests` key e os args originais por Task, para o retry.
-- [ ] **7.5** Continuação `escolha=<valor>` com `taskId`: repetir `tools/call` original com **id JSON-RPC novo**, levando `inputResponses` com a **mesma chave** e o `requestState` ecoado sem modificação.
-- [ ] **7.6** `escolha=<id válido>` → `action: accept` + `content: {sala: <id>}` → Task `TASK_STATE_COMPLETED` com o artifact.
-- [ ] **7.7** `escolha=recusar` → `action: decline` → Task `TASK_STATE_CANCELED`.
-- [ ] **7.8** `escolha` fora do `enum` → Task permanece `TASK_STATE_INPUT_REQUIRED` e repete a linha de alternativas.
-- [ ] **7.9** Estado pausado é **por Task**: duas Tasks em conflito pausadas ao mesmo tempo terminam cada uma com a sua reserva, sem trocar de `requestState`.
-- [ ] **7.10** Garantir que `requestState` não aparece em **nenhuma** resposta A2A (o validador varre todas as respostas do agente).
+- [x] **7.1** Ao receber `input_required`, agente põe a Task em `TASK_STATE_INPUT_REQUIRED` e devolve como texto da Task exatamente `alternativas: <ids separados por virgula e espaco>` (mesma ordem do `enum` da elicitation; sem prefixo/saudação — o avaliador compara byte a byte).
+- [x] **7.2** Extrair os ids do `requestedSchema.properties.sala.enum` (ou `const`) da elicitation — **sem** recalcular alternativas no agente (o agente não conhece domínio).
+- [x] **7.3** Guardar o `requestState` recebido **associado àquela Task**, nunca exposto no card, artifact ou mensagem A2A.
+- [x] **7.4** Guardar também o `inputRequests` key e os args originais por Task, para o retry.
+- [x] **7.5** Continuação `escolha=<valor>` com `taskId`: repetir `tools/call` original com **id JSON-RPC novo**, levando `inputResponses` com a **mesma chave** e o `requestState` ecoado sem modificação.
+- [x] **7.6** `escolha=<id válido>` → `action: accept` + `content: {sala: <id>}` → Task `TASK_STATE_COMPLETED` com o artifact.
+- [x] **7.7** `escolha=recusar` → `action: decline` → Task `TASK_STATE_CANCELED`.
+- [x] **7.8** `escolha` fora do `enum` → Task permanece `TASK_STATE_INPUT_REQUIRED` e repete a linha de alternativas.
+- [x] **7.9** Estado pausado é **por Task**: duas Tasks em conflito pausadas ao mesmo tempo terminam cada uma com a sua reserva, sem trocar de `requestState`.
+- [x] **7.10** Garantir que `requestState` não aparece em **nenhuma** resposta A2A (o validador varre todas as respostas do agente).
 
 ---
 
