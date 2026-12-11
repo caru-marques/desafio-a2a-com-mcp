@@ -1,7 +1,7 @@
 # Plano de Implementação — A Ponte (A2A + MCP)
 
 > Plano de trabalho para a entrega do desafio. Cada item é um checkbox para acompanhar a evolução.
-> Stack escolhida: **Python 3.10+ com o SDK oficial `mcp` (v2, spec 2026-07-28)**.
+> Stack escolhida: **Python 3.12 com o SDK oficial `mcp` (v2, spec 2026-07-28)**.
 
 ---
 
@@ -197,7 +197,7 @@ O coração do desafio é a **ponte**: o `input_required` do MCP (que devolve `r
       (d) saída completa da última execução do validador em bloco de código.
 - [x] **8.6** Teste "do zero": matar os processos, clonar o próprio fork em pasta limpa, seguir **só** o README e percorrer os Critérios de Aceite item a item.
 - [x] **8.7** Confirmar determinismo (mesmo pedido duas vezes → mesmo resultado; sem SDK de LLM no `pyproject.toml`).
-- [ ] **8.8** Push na branch `main` do fork e entrega do link.
+- [x] **8.8** Push na branch `main` do fork e entrega do link.
 
 ---
 
