@@ -1,0 +1,44 @@
+agente/agente/main.py
+  s_8d7f9d7fa72c9a::t_f10a02d2137c7d 3-5,8-58,61-63
+PLANO.md
+  s_8d7f9d7fa72c9a::t_271bfbf0bbcd7f 180
+  s_8d7f9d7fa72c9a::t_cf0cc50251e494 179
+  s_8d7f9d7fa72c9a::t_6483d2124da15d 161
+  s_8d7f9d7fa72c9a::t_78270527945461 174
+  s_8d7f9d7fa72c9a::t_51f63adce16fe4 165
+  s_8d7f9d7fa72c9a::t_8c10296560f3a0 160
+  s_8d7f9d7fa72c9a::t_5fd1d5e8f3a98b 163
+  s_8d7f9d7fa72c9a::t_9c7c1bc1833836 177
+  s_8d7f9d7fa72c9a::t_871f9db7a10427 181
+  s_8d7f9d7fa72c9a::t_fd8efecd6a24a8 178
+  s_8d7f9d7fa72c9a::t_2543cbb61a263a 182
+  s_8d7f9d7fa72c9a::t_8cb0d7a150562b 167
+  s_8d7f9d7fa72c9a::t_4790214381fafa 164
+  s_8d7f9d7fa72c9a::t_aeab95c6c0edb0 162
+  s_8d7f9d7fa72c9a::t_40ed2125cb3411 176
+  s_8d7f9d7fa72c9a::t_57f1d5448e9e91 173
+  s_8d7f9d7fa72c9a::t_96bd70752778dc 175
+  s_8d7f9d7fa72c9a::t_d3299a8fea3cf3 166
+agente/agente/task_store.py
+  s_8d7f9d7fa72c9a::t_4876bb1076f95c 3-8,10-127
+agente/agente/a2a.py
+  s_8d7f9d7fa72c9a::t_afc791c8df6950 3-11,13-209
+agente/agente/card.py
+  s_8d7f9d7fa72c9a::t_c252011cf4e303 5-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c95e6322b94f8cfe8caa5be4e4950ae8e0513354",
+  "prompts": {},
+  "sessions": {
+    "s_8d7f9d7fa72c9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa5773a2-f9c4-41ab-a933-3062a5c93c0c",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <caru.marques@gmail.com>"
+    }
+  }
+}
