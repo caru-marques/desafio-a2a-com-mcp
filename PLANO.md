@@ -185,18 +185,18 @@ O coração do desafio é a **ponte**: o `input_required` do MCP (que devolve `r
 
 ## Fase 8 — README, validação e entrega
 
-- [ ] **8.1** Rodar o validador com os dois processos recém-iniciados e corrigir até **exit code 0**:
+- [x] **8.1** Rodar o validador com os dois processos recém-iniciados e corrigir até **exit code 0**:
       `python3 validador/validar.py --agente http://localhost:7300 --mcp http://localhost:7301`
-- [ ] **8.2** Conferir no stderr do servidor o `tools/list` anterior ao primeiro `tools/call` e o `traceparent` com o trace-id impresso pelo validador.
-- [ ] **8.3** Conferir no stderr o par de `tools/call` da reserva que passou pela pausa: id do retry **diferente** do id inicial.
-- [ ] **8.4** Teste manual do fluxo completo (passos 7–13 do "Fluxo do avaliador"): conflito → pausa → retomada → `GetTask` → recusa → sala inexistente → `requestState` adulterado → retry após reinício → `-32021` sem capability.
-- [ ] **8.5** Escrever o `README.md` final com as **4 seções obrigatórias**:
+- [x] **8.2** Conferir no stderr do servidor o `tools/list` anterior ao primeiro `tools/call` e o `traceparent` com o trace-id impresso pelo validador.
+- [x] **8.3** Conferir no stderr o par de `tools/call` da reserva que passou pela pausa: id do retry **diferente** do id inicial.
+- [x] **8.4** Teste manual do fluxo completo (passos 7–13 do "Fluxo do avaliador"): conflito → pausa → retomada → `GetTask` → recusa → sala inexistente → `requestState` adulterado → retry após reinício → `-32021` sem capability.
+- [x] **8.5** Escrever o `README.md` final com as **4 seções obrigatórias**:
       (a) como rodar os dois processos e o validador a partir de clone limpo;
       (b) onde a ponte acontece (ponto do código em que `input_required` vira `TASK_STATE_INPUT_REQUIRED`, e onde o `requestState` volta ao servidor);
       (c) decisões técnicas (proteção do `requestState`, validade, onde guarda o estado das Tasks);
       (d) saída completa da última execução do validador em bloco de código.
-- [ ] **8.6** Teste "do zero": matar os processos, clonar o próprio fork em pasta limpa, seguir **só** o README e percorrer os Critérios de Aceite item a item.
-- [ ] **8.7** Confirmar determinismo (mesmo pedido duas vezes → mesmo resultado; sem SDK de LLM no `pyproject.toml`).
+- [x] **8.6** Teste "do zero": matar os processos, clonar o próprio fork em pasta limpa, seguir **só** o README e percorrer os Critérios de Aceite item a item.
+- [x] **8.7** Confirmar determinismo (mesmo pedido duas vezes → mesmo resultado; sem SDK de LLM no `pyproject.toml`).
 - [ ] **8.8** Push na branch `main` do fork e entrega do link.
 
 ---

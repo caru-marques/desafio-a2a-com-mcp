@@ -187,7 +187,9 @@ class ServidorA2A:
                     "inicio": dados.get("inicio"),
                     "fim": dados.get("fim"),
                     "responsavel": dados.get("responsavel"),
-                    "politica": dados.get("politica"),
+                    # Item 5.2: a versão vem do resource que o agente leu
+                    # (não do structuredContent devolvido pelo servidor).
+                    "politica": self._cliente.versao_politica_lida or dados.get("politica"),
                 })
             }],
         }

@@ -193,6 +193,7 @@ class ClienteMCP:
         )
         self._sessao: ClientSession | None = None
         self._descobriu = False
+        self._versao_politica: str | None = None
 
     async def __aenter__(self) -> "ClienteMCP":
         await self._client.__aenter__()
@@ -209,11 +210,14 @@ class ClienteMCP:
         return self._sessao
 
     async def descobrir(self, traceparent: str | None = None) -> list[str]:
-        """Descoberta em runtime: ``tools/list`` (item 5.1 — nunca lista fixa)."""
+        """Descoberta em runtime: ``tools/list`` (item 5.1 — nunca lista fixa) e,
+        na primeira passada, a leitura do resource ``politica://uso`` (item 5.2).
+        """
         resultado = await self._session.list_tools(
             params=types.PaginatedRequestParams(meta=_meta(traceparent))
         )
         nomes = [tool.name for tool in resultado.tools]
+        await self.versao_politica(traceparent)
         self._descobriu = True
         return nomes
 
@@ -224,9 +228,20 @@ class ClienteMCP:
         return getattr(conteudo, "text", "") or ""
 
     async def versao_politica(self, traceparent: str | None = None) -> str:
-        """Versão da política, lida da primeira linha (``versao: ...``) — item 5.2."""
-        primeira = (await self.ler_politica(traceparent)).splitlines()[0]
-        return primeira.split(":", 1)[1].strip()
+        """Versão da política, lida da primeira linha (``versao: ...``) — item 5.2.
+
+        A leitura acontece uma única vez (na descoberta) e fica em cache: a versão
+        não muda entre Tasks.
+        """
+        if self._versao_politica is None:
+            primeira = (await self.ler_politica(traceparent)).splitlines()[0]
+            self._versao_politica = primeira.split(":", 1)[1].strip()
+        return self._versao_politica
+
+    @property
+    def versao_politica_lida(self) -> str | None:
+        """Versão da política já lida (cache), ou ``None`` antes da descoberta."""
+        return self._versao_politica
 
     async def reservar_sala(
         self,
